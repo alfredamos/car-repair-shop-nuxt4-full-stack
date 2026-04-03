@@ -1,0 +1,19 @@
+import {Customer} from "~/generated/prisma/client";
+import {
+    CustomerCreateInput,
+    CustomerUncheckedCreateInput, CustomerUncheckedUpdateInput,
+    CustomerUpdateInput
+} from "~/generated/prisma/models/Customer";
+import {Ticket} from "#shared/ticket.validation";
+import {CustomerDto} from "#shared/customerDto.model";
+
+export interface ICustomerService {
+    createCustomer(request: CustomerUncheckedCreateInput): Promise<CustomerDto>;
+    deleteCustomer(id: string): Promise<CustomerDto>;
+    editCustomer(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto>;
+    getCustomerById(id: string): Promise<CustomerDto>;
+    getAllCustomers(): Promise<CustomerDto[]>;
+    getAllActiveCustomers(): Promise<CustomerDto[]>;
+    getAllInactiveCustomers(): Promise<CustomerDto[]>;
+    getCustomerByTicket(ticket: Ticket): Promise<CustomerDto>;
+}
