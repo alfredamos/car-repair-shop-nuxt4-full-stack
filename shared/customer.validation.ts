@@ -11,7 +11,7 @@ export const customerCreateSchema = z.object({
     image: z.string().min(1, { message: "Image cannot be empty." }),
     gender: z.enum(Gender),
     dateOfBirth: z.string().min(1, { message: "Date of birth cannot be empty." }),
-    userId: z.string().optional(),
+    userId: z.string().min(1, { message: "User Id cannot be empty." }),
     notes: z.string().min(1, { message: "Note cannot be empty." }),
 });
 

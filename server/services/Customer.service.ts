@@ -1,5 +1,5 @@
 import {ICustomerService} from "#server/services/ICustomer.service";
-import {Customer, Status} from "~/generated/prisma/client";
+import {Customer} from "~/generated/prisma/client";
 import { CustomerUncheckedCreateInput, CustomerUncheckedUpdateInput } from "~/generated/prisma/models";
 import { Ticket } from "~~/shared/ticket.validation";
 import {prisma} from "#server/db/prisma.db";
@@ -16,7 +16,7 @@ class CustomerService implements ICustomerService {
         return this.fromCustomerToCustomerDto(customer);
     }
 
-    async deleteCustomer(id: string): Promise<CustomerDto> {
+    async deleteCustomerId(id: string): Promise<CustomerDto> {
         //----> Check for the existence of the customer.
         await this.getOneCustomer(id);
 
@@ -27,7 +27,7 @@ class CustomerService implements ICustomerService {
         return this.fromCustomerToCustomerDto(deletedCustomer);
     }
 
-    async editCustomer(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto> {
+    async editCustomerById(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto> {
         //----> Check for the existence of the customer.
         await this.getOneCustomer(id);
 

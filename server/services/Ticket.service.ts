@@ -68,6 +68,21 @@ class TicketService implements ITicketService {
         return tickets.map(this.fromTicketToTicketResp);
     }
 
+    async getCompleteTickets(): Promise<TicketResp[]> {
+        //----> Fetch all complete tickets.
+        const tickets = await prisma.ticket.findMany({where: {completed: true}, include: {customer: true}});
+
+        //----> Send back response.
+        return tickets.map(this.fromTicketToTicketResp);
+    }
+    async getIncompleteTickets(): Promise<TicketResp[]> {
+        //----> Fetch all incomplete tickets.
+        const tickets = await prisma.ticket.findMany({where: {completed: false}, include: {customer: true}});
+
+        //----> Send back response.
+        return tickets.map(this.fromTicketToTicketResp);
+    }
+
     async getTicketsByEmail(email: string): Promise<TicketResp[]> {
         //----> Fetch all tickets associated with the email.
         const tickets = await prisma.ticket.findMany({where: {tech: email}, include: {customer: true}});

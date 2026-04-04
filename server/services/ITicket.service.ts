@@ -13,6 +13,8 @@ export interface ITicketService {
     editTicketById(id: string, request: TicketUncheckedUpdateInput): Promise<TicketResp>;
     getTicketById(id: string): Promise<TicketResp>;
     getAllTickets(): Promise<TicketResp[]>;
+    getCompleteTickets(): Promise<TicketResp[]>;
+    getIncompleteTickets(): Promise<TicketResp[]>;
     getTicketsByEmail(email: string): Promise<TicketResp[]>;
     getTicketsByCustomer(customerId: string): Promise<TicketResp[]>;
     getTicketsByStatus(status: string): Promise<TicketResp[]>;

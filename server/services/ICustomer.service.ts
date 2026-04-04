@@ -9,8 +9,8 @@ import {CustomerDto} from "#shared/customerDto.model";
 
 export interface ICustomerService {
     createCustomer(request: CustomerUncheckedCreateInput): Promise<CustomerDto>;
-    deleteCustomer(id: string): Promise<CustomerDto>;
-    editCustomer(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto>;
+    deleteCustomerId(id: string): Promise<CustomerDto>;
+    editCustomerById(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto>;
     getCustomerById(id: string): Promise<CustomerDto>;
     getAllCustomers(): Promise<CustomerDto[]>;
     getAllActiveCustomers(): Promise<CustomerDto[]>;
