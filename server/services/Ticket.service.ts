@@ -8,7 +8,7 @@ import {StatusCodes} from "http-status-codes";
 import {TicketResp} from "#shared/ticketResp.model";
 
 class TicketService implements ITicketService {
-    async completeTicket(id: string): Promise<TicketResp> {
+    async changeTicketStatusById(id: string): Promise<TicketResp> {
         //----> Get the ticket by id.
         const ticket = await this.getOneTicket(id);
 
@@ -91,7 +91,7 @@ class TicketService implements ITicketService {
         return tickets.map(this.fromTicketToTicketResp);
     }
 
-    async getTicketsByCustomer(customerId: string): Promise<TicketResp[]> {
+    async getTicketsByCustomerId(customerId: string): Promise<TicketResp[]> {
         //----> Fetch all tickets associated with the customer.
         const tickets = await prisma.ticket.findMany({where: {customerId}, include: {customer: true}});
 

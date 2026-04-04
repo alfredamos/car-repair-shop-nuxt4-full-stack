@@ -1,5 +1,4 @@
 import {HttpError} from "http-errors";
-import {customerCreateSchema} from "#shared/customer.validation";
 import {customerService} from "#server/services/Customer.service";
 import {ticketSchema} from "#shared/ticket.validation";
 
