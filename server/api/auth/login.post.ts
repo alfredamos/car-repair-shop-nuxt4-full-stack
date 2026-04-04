@@ -1,5 +1,5 @@
 import {loginUserSchema} from "#shared/auth.validation";
-import {authService} from "#server/services/AuthService.service";
+import {authService} from "#server/services/Auth.service";
 import {HttpError} from "http-errors";
 
 export default defineEventHandler(async (event) => {

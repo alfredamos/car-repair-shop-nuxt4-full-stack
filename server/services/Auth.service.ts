@@ -1,7 +1,7 @@
-import {IAuthService} from "#server/services/IAuthService.service";
+import {IAuthService} from "#server/services/IAuth.service";
 import {H3Event} from "h3";
 import {ChangeUserPassword, ChangeUserRole, EditUserProfile, LoginUser, SignupUser} from "~~/shared/auth.validation";
-import {UserDto} from "~~/shared/userDto.model";
+import {fromUserToUserDto, UserDto} from "~~/shared/userDto.model";
 import {UserSession} from "~~/shared/UserSession.model";
 import {ResponseMessage} from "../utils/responseMessage";
 import bcrypt from "bcryptjs"
@@ -93,7 +93,10 @@ class AuthService implements IAuthService {
         }
 
         //----> Get the current user.
-        return await this.getUserByEmail(session.email);
+        const user = await this.getUserByEmail(session.email);
+
+        //----> Send back response.
+        return fromUserToUserDto(user)
     }
 
     async loginUser(request: LoginUser, event: H3Event): Promise<UserSession> {
@@ -109,10 +112,10 @@ class AuthService implements IAuthService {
         const tokenJwt = this.makeTokenJwtFromUser(user);
 
         //----> Generate tokens and cookies and receive user-session.
-        return this.generateTokensAndCookies(event, tokenJwt);
+        return await this.generateTokensAndCookies(event, tokenJwt);
     }
 
-    async logout(event: H3Event): Promise<UserSession> {
+    async logoutUser(event: H3Event): Promise<UserSession> {
         //----> Delete all cookies.
         this.deleteCookie(event, CookieParam.accessTokenName, CookieParam.accessTokenPath);
         this.deleteCookie(event, CookieParam.refreshTokenName, CookieParam.refreshTokenPath);
@@ -132,7 +135,7 @@ class AuthService implements IAuthService {
         return emptyUserSession;
     }
 
-    async refreshToken(event: H3Event): Promise<UserSession> {
+    async refreshUserToken(event: H3Event): Promise<UserSession> {
         //----> Get the refresh-token.
         const refreshToken = this.getCookie(event, CookieParam.refreshTokenName);
 

@@ -10,7 +10,7 @@ export interface IAuthService {
     editUserProfile(editUserProfile: EditUserProfile): Promise<ResponseMessage>
     getCurrentUser(event: H3Event): Promise<UserDto>
     loginUser(loginUser: LoginUser, event: H3Event): Promise<UserSession>
-    logout(event: H3Event): Promise<UserSession>
-    refreshToken(event: H3Event): Promise<UserSession>
+    logoutUser(event: H3Event): Promise<UserSession>
+    refreshUserToken(event: H3Event): Promise<UserSession>
     signupUser(signupUser: SignupUser): Promise<ResponseMessage>
 }

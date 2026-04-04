@@ -6,7 +6,7 @@ import {prisma} from "#server/db/prisma.db";
 class TokenService implements ITokenService {
     async createToken(request: TokenUncheckedCreateInput): Promise<void> {
         //----> Create a new token.
-        prisma.token.create({data: {...request}});
+        await prisma.token.create({data: {...request}});
     }
 
     async deleteAllInvalidTokens(): Promise<ResponseMessage> {
