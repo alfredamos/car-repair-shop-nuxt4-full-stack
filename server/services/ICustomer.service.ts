@@ -8,6 +8,7 @@ import {Ticket} from "#shared/ticket.validation";
 import {CustomerDto} from "#shared/customerDto.model";
 
 export interface ICustomerService {
+    changeCustomerStatusById(id: string): Promise<CustomerDto>;
     createCustomer(request: CustomerUncheckedCreateInput): Promise<CustomerDto>;
     deleteCustomerId(id: string): Promise<CustomerDto>;
     editCustomerById(id: string, request: CustomerUncheckedUpdateInput): Promise<CustomerDto>;

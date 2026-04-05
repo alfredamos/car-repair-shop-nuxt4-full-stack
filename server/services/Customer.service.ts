@@ -8,6 +8,20 @@ import {createError} from "#imports";
 import {StatusCodes} from "http-status-codes";
 
 class CustomerService implements ICustomerService {
+    async changeCustomerStatusById(id: string): Promise<CustomerDto> {
+        //----> Get the customer by id.
+        const customer = await this.getOneCustomer(id);
+
+        //----> Change customer status.
+        const active = !customer.active;
+
+        //----> Update the customer.
+        const updatedCustomer = await prisma.customer.update({where: {id}, data: {active}});
+
+        //----> Send back response.
+        return this.fromCustomerToCustomerDto(updatedCustomer);
+    }
+
     async createCustomer(request: CustomerUncheckedCreateInput): Promise<CustomerDto> {
         //----> Insert the new customer in the db.
         const customer = await prisma.customer.create({data: request});
