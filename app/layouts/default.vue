@@ -3,5 +3,6 @@
 </script>
 
 <template>
+  <UtilNavigationBar/>
   <slot />
 </template>

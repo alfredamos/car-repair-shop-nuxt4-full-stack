@@ -1,44 +1,44 @@
-import type {Customer} from "~/generated/prisma/client";
 import {useLocalStore} from "~/composables/localStore";
 import {LocalStorageParam} from "#shared/localStorageParams";
+import type {TicketResp} from "#shared/ticketResp.model";
 
-export const useCustomerStore = defineStore("customerStore", () => {
-    const customersState = useState<Customer[]>("customers", () => []);
-    const customers = computed(() => customersState.value);
+export const useTicketStore = defineStore("ticketStore", () => {
+    const ticketsState = useState<TicketResp[]>("tickets", () => []);
+    const tickets = computed(() => ticketsState.value);
 
-    const {removeLocalStore, setLocalStore} = useLocalStore<Customer[]>();
+    const {removeLocalStore, setLocalStore} = useLocalStore<TicketResp[]>();
 
-    function updateCustomers(customers: Customer[]) {
-        customersState.value = customers;
-        setLocalStore(LocalStorageParam.customerKey, customers);
+    function updateTickets(tickets: TicketResp[]) {
+        ticketsState.value = tickets;
+        setLocalStore(LocalStorageParam.ticketKey, tickets);
     }
 
-    function updateCustomersAfterCreate(customer: Customer) {
-        customersState.value = [...customersState.value, customer];
-        setLocalStore(LocalStorageParam.customerKey, customersState.value);
+    function updateTicketsAfterCreate(ticket: TicketResp) {
+        ticketsState.value = [...ticketsState.value, ticket];
+        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
     }
 
-    function updateCustomersAfterDelete(deletedCustomer: Customer) {
-        customersState.value = customersState.value.filter((customer: Customer) => customer.id !== deletedCustomer.id);
-        setLocalStore(LocalStorageParam.customerKey, customersState.value);
+    function updateTicketsAfterDelete(deletedTicket: TicketResp) {
+        ticketsState.value = ticketsState.value.filter((ticket: TicketResp) => ticket.id !== deletedTicket.id);
+        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
     }
 
-    function updateCustomersAfterEdit(editedCustomer: Customer) {
-        customersState.value = customersState.value.map((customer: Customer) => customer.id === editedCustomer.id ? editedCustomer : customer);
-        setLocalStore(LocalStorageParam.customerKey, customersState.value);
+    function updateTicketsAfterEdit(editedTicket: TicketResp) {
+        ticketsState.value = ticketsState.value.map((ticket: TicketResp) => ticket.id === editedTicket.id ? editedTicket : ticket);
+        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
     }
 
-    function removeCustomers() {
-        customersState.value = [];
-        removeLocalStore(LocalStorageParam.customerKey);
+    function removeTickets() {
+        ticketsState.value = [];
+        removeLocalStore(LocalStorageParam.ticketKey);
     }
 
     return {
-        customers,
-        updateCustomers,
-        updateCustomersAfterCreate,
-        updateCustomersAfterDelete,
-        updateCustomersAfterEdit,
-        removeCustomers,
+        tickets,
+        updateTickets,
+        updateTicketsAfterCreate,
+        updateTicketsAfterDelete,
+        updateTicketsAfterEdit,
+        removeTickets,
     }
 });

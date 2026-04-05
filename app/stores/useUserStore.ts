@@ -1,44 +1,44 @@
 import {useLocalStore} from "~/composables/localStore";
 import {LocalStorageParam} from "#shared/localStorageParams";
-import type {TicketResp} from "#shared/ticketResp.model";
+import type { User } from "~~/shared/User";
 
-export const useTicketStore = defineStore("ticketStore", () => {
-    const ticketsState = useState<TicketResp[]>("tickets", () => []);
-    const tickets = computed(() => ticketsState.value);
+export const useUserStore = defineStore("userStore", () => {
+    const usersState = useState<User[]>("users", () => []);
+    const users = computed(() => usersState.value);
 
-    const {removeLocalStore, setLocalStore} = useLocalStore<TicketResp[]>();
+    const {removeLocalStore, setLocalStore} = useLocalStore<User[]>();
 
-    function updateTickets(tickets: TicketResp[]) {
-        ticketsState.value = tickets;
-        setLocalStore(LocalStorageParam.ticketKey, tickets);
+    function updateUsers(users: User[]) {
+        usersState.value = users;
+        setLocalStore(LocalStorageParam.userKey, users);
     }
 
-    function updateTicketsAfterCreate(ticket: TicketResp) {
-        ticketsState.value = [...ticketsState.value, ticket];
-        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
+    function updateUsersAfterCreate(user: User) {
+        usersState.value = [...usersState.value, user];
+        setLocalStore(LocalStorageParam.userKey, usersState.value);
     }
 
-    function updateTicketsAfterDelete(deletedTicket: TicketResp) {
-        ticketsState.value = ticketsState.value.filter((ticket: TicketResp) => ticket.id !== deletedTicket.id);
-        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
+    function updateUsersAfterDelete(deletedUser: User) {
+        usersState.value = usersState.value.filter((user: User) => user.id !== deletedUser.id);
+        setLocalStore(LocalStorageParam.userKey, usersState.value);
     }
 
-    function updateTicketsAfterEdit(editedTicket: TicketResp) {
-        ticketsState.value = ticketsState.value.map((ticket: TicketResp) => ticket.id === editedTicket.id ? editedTicket : ticket);
-        setLocalStore(LocalStorageParam.ticketKey, ticketsState.value);
+    function updateUsersAfterEdit(editedUser: User) {
+        usersState.value = usersState.value.map((user: User) => user.id === editedUser.id ? editedUser : user);
+        setLocalStore(LocalStorageParam.userKey, usersState.value);
     }
 
-    function removeTickets() {
-        ticketsState.value = [];
-        removeLocalStore(LocalStorageParam.ticketKey);
+    function removeUsers() {
+        usersState.value = [];
+        removeLocalStore(LocalStorageParam.userKey);
     }
 
     return {
-        tickets,
-        updateTickets,
-        updateTicketsAfterCreate,
-        updateTicketsAfterDelete,
-        updateTicketsAfterEdit,
-        removeTickets,
+        users,
+        updateUsers,
+        updateUsersAfterCreate,
+        updateUsersAfterDelete,
+        updateUsersAfterEdit,
+        removeUsers,
     }
 });

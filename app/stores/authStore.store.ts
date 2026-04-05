@@ -1,26 +1,27 @@
 import type {UserSession} from "#shared/UserSession.model";
 import {useLocalStore} from "~/composables/localStore";
 import {LocalStorageParam} from "#shared/localStorageParams";
+import {emptyUserSession} from "#server/utils/emptyUserSession";
 
 export const useAuthStore = defineStore("authStore", () => {
-  const authState = useState<UserSession | undefined>("authState", () => undefined);
+  const authState = useState<UserSession>("authState", () => emptyUserSession);
   const authSession = computed(() => authState.value);
 
-  const {getLocalStore, setLocalStore} = useLocalStore();
+  const {getLocalStore, setLocalStore} = useLocalStore<UserSession>();
 
   function setUserSession(session: UserSession) {
       authState.value = session;
-      setLocalStore<UserSession>(LocalStorageParam.authKey, session);
+      setLocalStore(LocalStorageParam.authKey, session);
   }
 
   function removeUserSession() {
       authState.value = emptyUserSession;
-      setLocalStore<UserSession>(LocalStorageParam.authKey, emptyUserSession);
+      setLocalStore(LocalStorageParam.authKey, emptyUserSession);
   }
 
   function initialAuthState() {
       if (import.meta.client){
-          const session = getLocalStore<UserSession>(LocalStorageParam.authKey);
+          const session = getLocalStore(LocalStorageParam.authKey);
           if (session) {
               authState.value = session;
           }

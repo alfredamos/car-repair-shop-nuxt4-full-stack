@@ -1,11 +1,11 @@
 import * as store from "local-storage";
 
-export function useLocalStore() {
-    function setLocalStore<T>(key: string, value: T) {
+export function useLocalStore<T>() {
+    function setLocalStore(key: string, value: T) {
         store.set<T>(key, value);
     }
 
-    function getLocalStore<T>(key: string){
+    function getLocalStore(key: string): T{
         return store.get<T>(key)
     }
 
