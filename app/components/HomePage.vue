@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div>Home Page</div>
+  $END$
 </template>
 
 <style scoped>
